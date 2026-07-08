@@ -11,19 +11,9 @@ on the official `infthesis` document class from the School of Informatics.
 
 ## Building
 
-Compile the thesis with the standard LaTeX + BibTeX sequence:
-
-```sh
-pdflatex main
-bibtex main
-pdflatex main
-pdflatex main
-```
-
-This produces `main.pdf`. Running `pdflatex` twice after `bibtex` resolves all
-cross-references and citations.
-
-If you prefer, `latexmk -pdf main.tex` runs the full sequence automatically.
+Open `main.tex` in your LaTeX editor (VS Code with LaTeX Workshop, Overleaf,
+TeXstudio, etc.) and build it. The editor compiles all chapters and the
+bibliography together and produces `main.pdf`.
 
 ## Project structure
 
@@ -60,5 +50,4 @@ Edit the following in `main.tex` to set up your thesis:
 - The `laysummary`, `acknowledgements`, and `declaration` blocks in the
   document body
 
-Add figures under the directories listed in the `\graphicspath` block, and add
-references to `mythesis.bib`.
+Add references to `mythesis.bib`.
