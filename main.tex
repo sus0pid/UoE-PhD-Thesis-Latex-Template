@@ -1,0 +1,434 @@
+%%%%%%%%%%%%%%%%%%%%%%%%
+%% Sample use of the infthesis class to prepare a thesis. This can be used as 
+%% a template to produce your own thesis.
+%%
+%% The title, abstract and so on are taken from Martin Reddy's csthesis class
+%% documentation.
+%%
+%% MEF, October 2002
+%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%
+%% Load the class. Put any options that you want here (see the documentation
+%% for the list of options). The following are samples for each type of
+%% thesis:
+%%
+%% Note: you can also specify any of the following options:
+%%  logo: put a University of Edinburgh logo onto the title page
+%%  frontabs: put the abstract onto the title page
+%%  deptreport: produce a title page that fits into a Computer Science
+%%      departmental cover [not sure if this actually works]
+%%  singlespacing, fullspacing, doublespacing: choose line spacing
+%%  oneside, twoside: specify a one-sided or two-sided thesis
+%%  10pt, 11pt, 12pt: choose a font size
+%%  centrechapter, leftchapter, rightchapter: alignment of chapter headings
+%%  sansheadings, normalheadings: headings and captions in sans-serif
+%%      (default) or in the same font as the rest of the thesis
+%%  [no]listsintoc: put list of figures/tables in table of contents (default:
+%%      not)
+%%  romanprepages, plainprepages: number the preliminary pages with Roman
+%%      numerals (default) or consecutively with the rest of the thesis
+%%  parskip: don't indent paragraphs, put a blank line between instead
+%%  abbrevs: define a list of useful abbreviations (see documentation)
+%%  draft: produce a single-spaced, double-sided thesis with narrow margins
+%%
+%% For a PhD thesis -- you must also specify a research institute:
+\documentclass[phd,icsa,twoside,logo]{infthesis}
+
+% \theoremstyle{plain}
+% \newtheorem{theorem}{Theorem}[section]
+% \newtheorem{proposition}[theorem]{Proposition}
+% \newtheorem{lemma}[theorem]{Lemma}
+% \newtheorem{corollary}[theorem]{Corollary}
+% %\newtheorem{definition}[theorem]{Definition}
+% \newtheorem{assumption}[theorem]{Assumption}
+% \newtheorem{remark}[theorem]{Remark}
+% \usepackage{bm}
+% \DeclareMathOperator*{\argmax}{arg\,max}
+% \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+% \DeclarePairedDelimiter\norm{\lVert}{\rVert}
+% \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+% \DeclareRobustCommand{\bbone}{\text{\usefont{U}{bbold}{m}{n}1}}
+% \DeclareMathOperator{\EX}{\mathbb{E}}% expected value
+
+%% Put any \usepackage commands you want to use right here; the following is 
+%% an example:
+\usepackage{xurl}
+% \usepackage[linesnumbered,ruled]{algorithm2e}
+\usepackage[normalem]{ulem}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
+\SetArgSty{textnormal}
+%\usepackage{algorithmic}
+% \usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{setspace}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{xspace}
+\usepackage{appendix}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{array}
+\usepackage{ulem}
+\usepackage{wrapfig}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{rotating}
+\usepackage{tcolorbox}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{amsmath,amsfonts}
+\usepackage[hidelinks]{hyperref}
+\usepackage{verbatim}
+\usepackage{textcomp}
+\usepackage{float}
+\captionsetup[table]{skip=10pt}
+\usepackage{multicol}
+\usepackage{pifont}
+\newcommand{\tick}{\ding{51}}
+\newcommand{\cross}{\ding{55}}
+\usepackage{balance}
+\usepackage{amsthm}
+\usepackage{stfloats}
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{diagbox}
+\usepackage{adjustbox}
+\usepackage{mathtools}
+\usepackage{slashbox}
+\usepackage{titlesec}
+\usepackage{relsize}
+\usepackage{xpatch}
+\usepackage{mathtools}
+\usepackage{threeparttable}
+\usepackage[acronym]{glossaries}
+\usepackage{tabularx}
+\usepackage[utf8]{inputenc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{cleveref}
+\usepackage{multirow}
+\usepackage{tikz}
+\usepackage{subcaption}
+\captionsetup[sub]{font=small,labelfont=bf}
+\setlength{\abovecaptionskip}{4pt}   % shrink space above main caption
+\setlength{\belowcaptionskip}{-2pt}  % tighten space below
+\usepackage{siunitx}
+\AtBeginDocument{
+\DeclareSIUnit\Byte{byte}
+\DeclareSIUnit\bit{b}
+\DeclareSIUnit\kilo{K}
+\DeclareSIUnit\Mb{\mega\bit}
+\DeclareSIUnit\Gb{\giga\bit}
+\DeclareSIUnit\KB{\kilo\byte}
+\DeclareSIUnit\MB{\mega\byte}
+\DeclareSIUnit\GB{\giga\byte}
+\DeclareSIUnit\kbps{\kb\per\second}
+\DeclareSIUnit\Mbps{\Mb\per\second}
+\DeclareSIUnit\Gbps{\Gb\per\second}
+\DeclareSIUnit\Tbps{\tera\bit\per\second}
+\DeclareSIUnit\ns{\nano\second}
+\DeclareSIUnit\us{\micro\second}
+}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+% highlight missing references and citations with red background
+\makeatletter
+\patchcmd{\@setref}{\bfseries??}{\colorbox{red!30}{\detokenize{#3}}}{}{}
+\def\abx@missing#1{\colorbox{red!30}{\detokenize{#1}}}
+\makeatother
+\usepackage{amsthm}
+% \usepackage{hhline} % used for the top-most horizontal line! in order to fix the top left corner cell empty
+\usepackage{xcolor}
+% \usepackage{romannum}
+% \usepackage{graphicx}
+% \usepackage{caption}
+\usepackage{subcaption}
+% \usepackage{paralist}
+\usepackage[inline, shortlabels]{enumitem}
+\usepackage[ruled,linesnumbered,vlined]{algorithm2e}
+\usepackage{color,colortbl}
+\usepackage{url}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+% \newtheorem{theorem}{Theorem}
+% \newtheorem{claim}[theorem]{Claim}
+\usepackage[OT1]{fontenc}
+\interdisplaylinepenalty=2500
+
+
+\hyphenation{net-works IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\algnewcommand{\Inputs}[1]{%
+  \State \textbf{Inputs:}
+  \Statex \hspace*{\algorithmicindent}\parbox[t]{.8\linewidth}{\raggedright #1}\vspace{3pt}
+}
+\algnewcommand{\Initialize}[1]{%
+  \State \textbf{Initialisation:}
+  \Statex \hspace*{\algorithmicindent}\parbox[t]{.8\linewidth}{\raggedright #1}\vspace{3pt}
+}
+
+
+\lstset{ %
+%language=HTML,           % choose the language of the code
+numbers=none,           % where to put the line-numbers
+numberstyle=\tiny,       
+basicstyle=\scriptsize\ttfamily,    
+breakatwhitespace=false,
+keepspaces=false, 
+showspaces=false,
+showstringspaces=false, 
+columns=fullflexible,
+linewidth=\columnwidth,
+breaklines=true,
+breakindent=0pt,
+breakautoindent=false
+}
+
+
+%% Figure search path
+\graphicspath{%
+  {attachments/}%
+  {attachments/background/}%
+  {attachments/part1/}%
+  {attachments/part2/}%
+  {attachments/part2/looma/}%
+  {attachments/part2/o2o/}%
+  {attachments/part2/m2o/}%
+  {attachments/part2/o2m/}%
+  {attachments/part3/}%
+  {attachments/part3/avg_trend/}%
+  {attachments/part3/best_attack/}%
+  {attachments/part3/layer_shape/}%
+}
+
+%% Macros
+\newcommand{\Bowtie}{Bow-Tie\xspace}
+\newcommand{\looma}{Looma\xspace}
+\newcommand{\wots}{WOTS$\textsuperscript{+}$\xspace}
+\newcommand{\bh}[1]{{\noindent{\textbf{#1}}}}
+\newcommand\mycommfont[1]{\footnotesize\ttfamily\textcolor{black}{#1}}
+\SetCommentSty{mycommfont}
+
+\newcommand{\http}[1]{{\color{red}#1}}
+\newcommand{\xs}[1]{{\color{blue}{#1}}}
+
+\def\arrvline{\hfil\kern\arraycolsep\vline\kern-\arraycolsep\hfilneg}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{m}{>{\hsize=.5\hsize}C}
+\newcolumntype{n}{>{\hsize=.25\hsize}C}
+
+\DeclareMathOperator{\cls}{\mathcal{F}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\Dis}{\mathbf{D}}
+\DeclareMathOperator{\dis}{\mathbf{d}}
+
+\let\oldnorm\norm   % <-- Store original \norm as \oldnorm
+\let\norm\undefined % <-- "Undefine" \norm
+\DeclarePairedDelimiter\norm{\lVert}{\rVert}
+
+\allowdisplaybreaks
+
+\def\arraystretch{1.5}
+
+\DeclareMathOperator*{\Sum}{\mathlarger{\mathlarger{\sum}}}
+
+\newtheorem*{theorem}{Theorem}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem*{definition*}{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remarks}
+
+% % \usepackage{ragged2e}
+% % \newcolumntype{P}[1]{>{\RaggedRight\hspace{0pt}}p{#1}}
+
+\newcolumntype{P}[2]{%
+  >{\begin{turn}{#1}\begin{minipage}{#2}\small\raggedright\hspace{0pt}}l%
+  <{\end{minipage}\end{turn}}%
+}
+
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+\lstset{
+  belowcaptionskip=1\baselineskip,
+  breaklines=true,
+  frame=tlrb,
+  xleftmargin=10pt,
+  showstringspaces=false,
+  basicstyle=\scriptsize\tt,
+  classoffset=0,
+  keywordstyle=\bfseries,
+  commentstyle=\itshape,
+  identifierstyle=,
+  stringstyle=,
+  numbers=left,
+  numberstyle=\tiny \tt,
+  numbersep=5pt,
+  tabsize=4,
+  linewidth=0.98\columnwidth
+}
+
+% define languages 
+\lstdefinelanguage{MXML}{
+    alsoletter={-,:},
+    basicstyle=\scriptsize\tt,
+    numberstyle=\scriptsize\color{red} \tt,
+    keywords={},
+    keywordstyle=[1]\color{teal}\bfseries,
+    keywords=[2]{POST, SOAPAction:},
+    keywordstyle=[2]\color{darkgray}\bfseries
+}
+\lstdefinelanguage{pseudo}{
+    basicstyle=\scriptsize\tt,
+    numberstyle=\scriptsize\color{red} \tt,
+    keywords={func},
+    keywordstyle=[1]\color{darkgray}\bfseries,
+    keywords=[2]{onStart, MD5, extract_from_preferences, read_file, parse_tickets, delete_history, HMACSHA1, encrypt, AES, base64_encode},
+    keywordstyle=[2]\color{teal}\bfseries,
+    keywords=[3]{function, if, else, return},
+    keywordstyle=[3]\color{brown}\bfseries,
+    commentstyle=\itshape\color{gray},
+    comment=[l]{\#}
+}
+\lstdefinelanguage{Java}{
+    alsoletter={-},
+    basicstyle=\scriptsize\tt,
+    numberstyle=\scriptsize\color{red} \tt,
+    keywords=[1]{int, double, DateTime, string, internal, static, byte},
+    keywordstyle=[1]\color{blue}\bfseries,
+    keywords=[2]{for, if, else, try, catch, this, return, public},
+    keywordstyle=[2]\color{teal}\bfseries
+}
+\lstdefinelanguage{NONE}{}
+\lstset{language=NONE}
+\lstset{backgroundcolor=\color{gray!5}, 
+basicstyle=\footnotesize\ttfamily,
+numberstyle=\footnotesize\color{red!75},
+rulecolor=\color{gray},
+}
+
+\usepackage{array, booktabs, siunitx}
+\sisetup{
+  detect-all,
+  group-separator = {,},
+  group-minimum-digits = 4,
+  detect-weight = true, detect-family = true,
+  table-align-text-post = false
+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+%% Information about the title, etc.
+% \title{Defending multifaceted security and privacy Threats in Computer Networks}
+\title{
+This is My PhD Thesis Title
+}
+\author{Firstname Lastname}
+
+%% If the year of submission is not the current year, uncomment this line and 
+%% specify it here:
+ \submityear{2026}
+
+%% Optionally, specify the graduation month and year:
+% \graduationdate{February 1786}
+
+%% Specify the abstract here.
+\abstract{%
+Abstract goes here
+}
+
+%% Now we start with the actual document.
+\begin{document}
+
+%% First, the preliminary pages
+\begin{preliminary}
+
+%% This creates the title page
+\maketitle
+
+\begin{laysummary}
+Laysummary goes here
+\end{laysummary}
+
+%% Acknowledgements
+\begin{acknowledgements}
+
+this is acknowledgements
+
+\end{acknowledgements}
+
+%% Next we need to have the declaration.
+\begin{declaration}
+	I declare that this thesis was composed by myself, that the work contained herein is my own except where explicitly stated otherwise in the text, and that this work has not been submitted for any other degree or professional qualification except as specified.
+
+	Parts of this work have been published in the following venues:
+	\begin{enumerate}
+    	\item paper1.
+
+    	\item paper2.
+
+        \item paper3.
+	\end{enumerate}
+   	\vspace{2em}\raggedleft(\textit{Your Name})
+\end{declaration}
+%% Finally, a dedication (this is optional -- uncomment the following line if
+%% you want one).
+% \dedication{%
+% To my family
+% }
+
+
+%% Create the table of contents
+\tableofcontents
+
+%% If you want a list of figures or tables, uncomment the appropriate line(s)
+%\listoffigures
+%\listoftables
+
+\end{preliminary}
+
+% \printglossary[type=\acronymtype]
+
+%%%%%%%%
+%% Include your chapter files here. See the sample chapter file for the basic
+%% format.
+\include{chapters/introduction}
+\include{chapters/background}
+\include{chapters/part1}
+\include{chapters/part2}
+\include{chapters/part3}
+\include{chapters/conclusion}
+% \include{chap2}
+%% ... etc ...
+
+%%%%%%%%
+%% Any appendices should go here. The appendix files should look just like the
+%% chapter files.
+%\appendix
+%\include{appendix1}
+%% ... etc...
+
+%% Choose your favourite bibliography style here.
+\bibliographystyle{acm}
+
+%% If you want the bibliography single-spaced (which is allowed), uncomment
+%% the next line.
+% \singlespace
+
+%% Specify the bibliography file. Default is thesis.bib.
+\bibliography{mythesis}
+
+%% ... that's all, folks!
+\end{document}
